@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Globe Access Solutions</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_services">Services</string>
+    <string name="nav_about">About</string>
+    <string name="nav_contact">Contact</string>
+
+    <!-- Home -->
+    <string name="hero_badge">Premium Global Solutions</string>
+    <string name="hero_title">Connecting the World,\nOne Solution at a Time</string>
+    <string name="hero_subtitle">Globe Access Solutions delivers enterprise-grade connectivity, telecommunications infrastructure, and IT services to businesses across the globe.</string>
+    <string name="btn_explore">Explore Services</string>
+    <string name="btn_contact">Talk to an Expert</string>
+    <string name="trusted_by">Trusted by leading organizations worldwide</string>
+
+    <!-- Services -->
+    <string name="services_title">Premium Services for a Connected Enterprise</string>
+    <string name="services_subtitle">From managed connectivity to cloud infrastructure, we provide the complete technology ecosystem your business needs to thrive globally.</string>
+
+    <!-- About -->
+    <string name="about_title">The Premium Difference</string>
+    <string name="about_subtitle">We don\'t just provide services — we build long-term partnerships grounded in reliability, innovation, and measurable results.</string>
+
+    <!-- Contact -->
+    <string name="contact_title">Get in Touch</string>
+    <string name="contact_subtitle">Ready to go global? Schedule a free consultation with one of our solution architects.</string>
+    <string name="hint_name">Full Name</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_company">Company Name</string>
+    <string name="hint_message">Your Message</string>
+    <string name="btn_submit">Send Message</string>
+    <string name="contact_email">info@globeaccesssolutions.com</string>
+    <string name="contact_phone">+1 (800) 555-GLOBE</string>
+    <string name="contact_offices">New York · London · Singapore</string>
+</resources>
