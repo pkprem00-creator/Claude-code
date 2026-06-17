@@ -1,36 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Globe Access Solutions</string>
+    <string name="tagline">Connecting the World, One Solution at a Time</string>
+    <string name="get_started">Get Started</string>
+    <string name="our_services">Our Services</string>
+    <string name="our_global_reach">Our Global Reach</string>
+    <string name="about_us">About Us</string>
+    <string name="contact_us">Contact Us</string>
+
+    <!-- Stats -->
+    <string name="stat_countries">150+</string>
+    <string name="stat_countries_label">Countries Served</string>
+    <string name="stat_clients">5,000+</string>
+    <string name="stat_clients_label">Enterprise Clients</string>
+    <string name="stat_uptime">99.9%</string>
+    <string name="stat_uptime_label">Uptime SLA</string>
+    <string name="stat_support">24/7</string>
+    <string name="stat_support_label">Expert Support</string>
+
+    <!-- Services -->
+    <string name="service_connectivity">Global Connectivity</string>
+    <string name="service_connectivity_desc">Seamless global network solutions connecting your business to every corner of the world with low latency and high reliability.</string>
+    <string name="service_cloud">Cloud Infrastructure</string>
+    <string name="service_cloud_desc">Scalable, secure cloud platforms designed for enterprise workloads with flexible deployment models and 99.9% availability.</string>
+    <string name="service_telecom">Telecommunications</string>
+    <string name="service_telecom_desc">Advanced telecom services including VoIP, unified communications, and enterprise-grade voice solutions for global teams.</string>
+    <string name="service_security">Cybersecurity</string>
+    <string name="service_security_desc">Comprehensive security frameworks protecting your digital assets with AI-powered threat detection and real-time response.</string>
+    <string name="service_managed_it">Managed IT Services</string>
+    <string name="service_managed_it_desc">End-to-end IT management covering infrastructure, helpdesk, monitoring, and strategic technology planning for your business.</string>
+    <string name="service_analytics">Analytics &amp; AI</string>
+    <string name="service_analytics_desc">Transform your data into actionable insights with our AI-driven analytics platform, predictive modeling, and business intelligence tools.</string>
+
+    <!-- About -->
+    <string name="about_title">About Globe Access Solutions</string>
+    <string name="about_story">Globe Access Solutions was founded with a singular mission: to make enterprise-grade technology accessible to businesses worldwide. Since our inception, we have grown to serve over 150 countries, partnering with 5,000+ enterprise clients across industries ranging from finance and healthcare to manufacturing and retail.\n\nOur team of over 2,000 technology experts works around the clock to deliver innovative solutions that drive business transformation. We believe that connectivity is the foundation of modern commerce, and we are committed to building the infrastructure that powers tomorrow\'s economy.</string>
+    <string name="why_choose_us">Why Choose Us</string>
+    <string name="why_1">• Global presence with local expertise in every market</string>
+    <string name="why_2">• Industry-leading 99.9% uptime SLA backed by contractual guarantees</string>
+    <string name="why_3">• 24/7 dedicated support from certified technology specialists</string>
+    <string name="why_4">• Cutting-edge security and compliance across all services</string>
+    <string name="our_leadership">Our Leadership</string>
+    <string name="leader_1_name">Sarah Chen</string>
+    <string name="leader_1_title">Chief Executive Officer</string>
+    <string name="leader_2_name">Marcus Williams</string>
+    <string name="leader_2_title">Chief Technology Officer</string>
+    <string name="leader_3_name">Priya Patel</string>
+    <string name="leader_3_title">Chief Operations Officer</string>
+
+    <!-- Contact -->
+    <string name="contact_title">Contact Us</string>
+    <string name="contact_subtitle">Get in touch with our team of experts</string>
+    <string name="hint_name">Your Name</string>
+    <string name="hint_email">Email Address</string>
+    <string name="hint_company">Company Name</string>
+    <string name="hint_message">Your Message</string>
+    <string name="send_message">Send Message</string>
+    <string name="contact_email">info@globeaccesssolutions.com</string>
+    <string name="contact_phone">+1 (800) 555-GLOBE</string>
+    <string name="contact_locations">New York · London · Singapore</string>
+    <string name="message_sent">Message sent successfully! We\'ll get back to you within 24 hours.</string>
+    <string name="error_name_required">Name is required</string>
+    <string name="error_email_required">Email is required</string>
+    <string name="error_email_invalid">Please enter a valid email address</string>
+    <string name="error_company_required">Company name is required</string>
+    <string name="error_message_required">Message is required</string>
+
+    <!-- Navigation -->
     <string name="nav_home">Home</string>
     <string name="nav_services">Services</string>
     <string name="nav_about">About</string>
     <string name="nav_contact">Contact</string>
-
-    <!-- Home -->
-    <string name="hero_badge">Premium Global Solutions</string>
-    <string name="hero_title">Connecting the World,\nOne Solution at a Time</string>
-    <string name="hero_subtitle">Globe Access Solutions delivers enterprise-grade connectivity, telecommunications infrastructure, and IT services to businesses across the globe.</string>
-    <string name="btn_explore">Explore Services</string>
-    <string name="btn_contact">Talk to an Expert</string>
-    <string name="trusted_by">Trusted by leading organizations worldwide</string>
-
-    <!-- Services -->
-    <string name="services_title">Premium Services for a Connected Enterprise</string>
-    <string name="services_subtitle">From managed connectivity to cloud infrastructure, we provide the complete technology ecosystem your business needs to thrive globally.</string>
-
-    <!-- About -->
-    <string name="about_title">The Premium Difference</string>
-    <string name="about_subtitle">We don\'t just provide services — we build long-term partnerships grounded in reliability, innovation, and measurable results.</string>
-
-    <!-- Contact -->
-    <string name="contact_title">Get in Touch</string>
-    <string name="contact_subtitle">Ready to go global? Schedule a free consultation with one of our solution architects.</string>
-    <string name="hint_name">Full Name</string>
-    <string name="hint_email">Email Address</string>
-    <string name="hint_company">Company Name</string>
-    <string name="hint_message">Your Message</string>
-    <string name="btn_submit">Send Message</string>
-    <string name="contact_email">info@globeaccesssolutions.com</string>
-    <string name="contact_phone">+1 (800) 555-GLOBE</string>
-    <string name="contact_offices">New York · London · Singapore</string>
 </resources>

@@ -4,6 +4,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.globeaccess.solutions.databinding.FragmentServicesBinding
@@ -15,7 +16,8 @@ class ServicesFragment : Fragment() {
     private val binding get() = _binding!!
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
         _binding = FragmentServicesBinding.inflate(inflater, container, false)
@@ -24,43 +26,26 @@ class ServicesFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        setupRecyclerView()
+    }
 
+    private fun setupRecyclerView() {
         val services = listOf(
-            Service(
-                "🌐",
-                "Global Connectivity",
-                "High-speed, redundant network connections spanning 150+ countries with guaranteed SLAs and sub-millisecond latency."
-            ),
-            Service(
-                "☁️",
-                "Cloud Infrastructure",
-                "Scalable, secure cloud environments with multi-region deployment, disaster recovery, and real-time monitoring."
-            ),
-            Service(
-                "📡",
-                "Telecommunications",
-                "Unified communications, VoIP, and next-gen 5G solutions that keep your teams connected across continents."
-            ),
-            Service(
-                "🔒",
-                "Cybersecurity",
-                "End-to-end security solutions including zero-trust architecture, threat intelligence, and 24/7 SOC monitoring."
-            ),
-            Service(
-                "⚙️",
-                "Managed IT Services",
-                "Proactive IT management, helpdesk support, and infrastructure monitoring so you can focus on your business."
-            ),
-            Service(
-                "📊",
-                "Analytics & AI",
-                "Data-driven insights and AI-powered automation tools that transform your operational intelligence."
-            )
+            Service(1, getString(R.string.service_connectivity), getString(R.string.service_connectivity_desc), R.drawable.ic_connectivity),
+            Service(2, getString(R.string.service_cloud), getString(R.string.service_cloud_desc), R.drawable.ic_cloud),
+            Service(3, getString(R.string.service_telecom), getString(R.string.service_telecom_desc), R.drawable.ic_telecom),
+            Service(4, getString(R.string.service_security), getString(R.string.service_security_desc), R.drawable.ic_security),
+            Service(5, getString(R.string.service_managed_it), getString(R.string.service_managed_it_desc), R.drawable.ic_managed_it),
+            Service(6, getString(R.string.service_analytics), getString(R.string.service_analytics_desc), R.drawable.ic_analytics)
         )
 
-        binding.rvServices.apply {
+        val adapter = ServiceAdapter(services) { service ->
+            Toast.makeText(requireContext(), "Learn more: ${service.title}", Toast.LENGTH_SHORT).show()
+        }
+
+        binding.servicesRecyclerView.apply {
             layoutManager = LinearLayoutManager(requireContext())
-            adapter = ServiceAdapter(services)
+            this.adapter = adapter
         }
     }
 

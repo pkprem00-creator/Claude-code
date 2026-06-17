@@ -6,26 +6,33 @@ import androidx.recyclerview.widget.RecyclerView
 import com.globeaccess.solutions.databinding.ItemServiceBinding
 import com.globeaccess.solutions.models.Service
 
-class ServiceAdapter(private val services: List<Service>) :
-    RecyclerView.Adapter<ServiceAdapter.ViewHolder>() {
+class ServiceAdapter(
+    private val services: List<Service>,
+    private val onItemClick: (Service) -> Unit
+) : RecyclerView.Adapter<ServiceAdapter.ServiceViewHolder>() {
 
-    inner class ViewHolder(val binding: ItemServiceBinding) :
-        RecyclerView.ViewHolder(binding.root)
+    inner class ServiceViewHolder(private val binding: ItemServiceBinding) :
+        RecyclerView.ViewHolder(binding.root) {
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val binding = ItemServiceBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        )
-        return ViewHolder(binding)
+        fun bind(service: Service) {
+            binding.tvServiceTitle.text = service.title
+            binding.tvServiceDescription.text = service.description
+            binding.ivServiceIcon.setImageResource(service.iconResId)
+            binding.root.setOnClickListener { onItemClick(service) }
+        }
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val service = services[position]
-        holder.binding.apply {
-            tvServiceIcon.text = service.icon
-            tvServiceTitle.text = service.title
-            tvServiceDesc.text = service.description
-        }
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ServiceViewHolder {
+        val binding = ItemServiceBinding.inflate(
+            LayoutInflater.from(parent.context),
+            parent,
+            false
+        )
+        return ServiceViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: ServiceViewHolder, position: Int) {
+        holder.bind(services[position])
     }
 
     override fun getItemCount() = services.size

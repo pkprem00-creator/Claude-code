@@ -1,7 +1,8 @@
 package com.globeaccess.solutions.models
 
 data class Service(
-    val icon: String,
+    val id: Int,
     val title: String,
-    val description: String
+    val description: String,
+    val iconResId: Int
 )

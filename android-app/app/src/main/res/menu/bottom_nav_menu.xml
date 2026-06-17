@@ -2,18 +2,18 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/homeFragment"
-        android:icon="@drawable/ic_home"
+        android:icon="@drawable/ic_nav_home"
         android:title="@string/nav_home" />
     <item
         android:id="@+id/servicesFragment"
-        android:icon="@drawable/ic_services"
+        android:icon="@drawable/ic_nav_services"
         android:title="@string/nav_services" />
     <item
         android:id="@+id/aboutFragment"
-        android:icon="@drawable/ic_about"
+        android:icon="@drawable/ic_nav_about"
         android:title="@string/nav_about" />
     <item
         android:id="@+id/contactFragment"
-        android:icon="@drawable/ic_contact"
+        android:icon="@drawable/ic_nav_contact"
         android:title="@string/nav_contact" />
 </menu>

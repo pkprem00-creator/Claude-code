@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <style name="Theme.GlobeAccess" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <item name="colorPrimary">@color/blue_primary</item>
+    <style name="Theme.GlobeAccessSolutions" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryVariant">@color/colorPrimaryVariant</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <item name="colorSecondary">@color/purple_accent</item>
+        <item name="colorOnPrimary">@color/colorOnPrimary</item>
+        <item name="colorSecondary">@color/colorAccent</item>
+        <item name="colorSecondaryVariant">@color/colorAccent</item>
         <item name="colorOnSecondary">@color/white</item>
-        <item name="android:colorBackground">@color/navy_deep</item>
-        <item name="colorSurface">@color/navy_card</item>
-        <item name="colorOnSurface">@color/white</item>
-        <item name="android:windowBackground">@color/navy_deep</item>
-        <item name="android:statusBarColor">@color/navy_deep</item>
-        <item name="android:navigationBarColor">@color/navy_deep</item>
+        <item name="android:colorBackground">@color/colorBackground</item>
+        <item name="colorSurface">@color/colorSurface</item>
+        <item name="colorOnSurface">@color/colorOnSurface</item>
+        <item name="android:statusBarColor">@color/colorBackground</item>
+        <item name="android:navigationBarColor">@color/colorSurface</item>
+        <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <style name="Theme.GlobeAccess.Splash" parent="Theme.GlobeAccess">
-        <item name="android:windowFullscreen">true</item>
+    <style name="Theme.GlobeAccessSolutions.Splash" parent="Theme.GlobeAccessSolutions">
+        <item name="android:statusBarColor">@color/colorBackground</item>
+        <item name="android:windowBackground">@color/colorBackground</item>
     </style>
-
 </resources>
