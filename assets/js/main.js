@@ -1,4 +1,4 @@
-/* Globe Access Solutions — Main JS */
+/* ShineMaid — Main JS */
 
 // ---- Sticky header ----
 const header = document.getElementById('header');
@@ -28,7 +28,7 @@ if (navToggle && navMenu) {
 
 // ---- Scroll-reveal animation ----
 const revealEls = document.querySelectorAll(
-  '.service-card, .testimonial-card, .value-card, .leader-card, .service-detail__text, .service-detail__visual, .big-stat, .why__item'
+  '.service-card, .testimonial-card, .value-card, .verify-step, .leader-card, .process-step, .pricing-card, .service-detail__text, .service-detail__visual, .big-stat, .why__item'
 );
 
 if ('IntersectionObserver' in window && revealEls.length) {
