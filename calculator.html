@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMI Calculator – StrideLend</title>
+  <meta name="description" content="Calculate small business loan EMI instantly. Adjust amount, interest rate, and tenure to see monthly payments." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo" aria-label="StrideLend home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Stride<span>Lend</span></span>
+      </a>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="index.html" class="nav__link">Home</a></li>
+        <li><a href="calculator.html" class="nav__link active">EMI Calculator</a></li>
+        <li><a href="tips.html" class="nav__link">Finance Tips</a></li>
+        <li><a href="apply.html" class="nav__link">Apply</a></li>
+      </ul>
+      <a href="apply.html" class="btn btn--primary nav__cta">Get Funding</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero page-hero--compact">
+      <div class="container">
+        <p class="brand-lockup brand-lockup--dark">StrideLend</p>
+        <h1>EMI Calculator</h1>
+        <p class="page-hero__lead">Tune loan amount, rate, and tenure. Your monthly EMI, total interest, and total payable update as you move.</p>
+      </div>
+    </section>
+
+    <section class="section calc-section">
+      <div class="container calc-layout">
+        <form class="calc-form" id="emiForm" novalidate>
+          <div class="field">
+            <div class="field__top">
+              <label for="loanAmount">Loan amount</label>
+              <output class="field__value" id="loanAmountDisplay" for="loanAmount">₹5,00,000</output>
+            </div>
+            <input type="range" id="loanAmount" name="loanAmount" min="50000" max="5000000" step="10000" value="500000" />
+            <div class="field__ends"><span>₹50K</span><span>₹50L</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field__top">
+              <label for="interestRate">Interest rate (p.a.)</label>
+              <output class="field__value" id="interestRateDisplay" for="interestRate">12%</output>
+            </div>
+            <input type="range" id="interestRate" name="interestRate" min="8" max="24" step="0.1" value="12" />
+            <div class="field__ends"><span>8%</span><span>24%</span></div>
+          </div>
+
+          <div class="field">
+            <div class="field__top">
+              <label for="tenureMonths">Tenure</label>
+              <output class="field__value" id="tenureDisplay" for="tenureMonths">36 months</output>
+            </div>
+            <input type="range" id="tenureMonths" name="tenureMonths" min="6" max="84" step="1" value="36" />
+            <div class="field__ends"><span>6 mo</span><span>84 mo</span></div>
+          </div>
+
+          <fieldset class="purpose-pills">
+            <legend>Loan purpose</legend>
+            <label><input type="radio" name="purpose" value="working-capital" checked /> Working capital</label>
+            <label><input type="radio" name="purpose" value="equipment" /> Equipment</label>
+            <label><input type="radio" name="purpose" value="expansion" /> Expansion</label>
+            <label><input type="radio" name="purpose" value="other" /> Other</label>
+          </fieldset>
+        </form>
+
+        <div class="calc-result" id="calcResult" aria-live="polite">
+          <p class="calc-result__label">Monthly EMI</p>
+          <p class="calc-result__emi" id="emiValue">₹16,607</p>
+          <div class="calc-result__grid">
+            <div>
+              <span>Principal</span>
+              <strong id="principalValue">₹5,00,000</strong>
+            </div>
+            <div>
+              <span>Total interest</span>
+              <strong id="interestValue">₹97,852</strong>
+            </div>
+            <div>
+              <span>Total payable</span>
+              <strong id="totalValue">₹5,97,852</strong>
+            </div>
+            <div>
+              <span>Interest share</span>
+              <strong id="interestShare">16%</strong>
+            </div>
+          </div>
+          <div class="calc-bar" aria-hidden="true">
+            <div class="calc-bar__principal" id="barPrincipal"></div>
+            <div class="calc-bar__interest" id="barInterest"></div>
+          </div>
+          <p class="calc-bar__legend"><span class="dot dot--principal"></span> Principal <span class="dot dot--interest"></span> Interest</p>
+          <a href="apply.html" class="btn btn--primary btn--block" id="applyWithPlan">Apply with this plan</a>
+          <p class="calc-disclaimer">Illustrative estimate only. Final terms depend on eligibility and underwriting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section schedule-section">
+      <div class="container">
+        <header class="section__header">
+          <h2>First-year repayment snapshot</h2>
+          <p>A quick look at how principal and interest split across early months.</p>
+        </header>
+        <div class="table-wrap">
+          <table class="schedule-table" id="scheduleTable">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>EMI</th>
+                <th>Principal</th>
+                <th>Interest</th>
+                <th>Balance</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Stride<span>Lend</span></span>
+      </a>
+      <p class="footer__note">Small business loans with clear EMI planning. Estimates are illustrative—not a credit offer.</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="calculator.html">EMI Calculator</a>
+        <a href="tips.html">Finance Tips</a>
+        <a href="apply.html">Apply</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

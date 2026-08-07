@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apply for a Small Business Loan – StrideLend</title>
+  <meta name="description" content="Apply for StrideLend small business funding. Tell us what you need and we will follow up with clear next steps." />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <header class="header" id="header">
+    <nav class="nav container">
+      <a href="index.html" class="nav__logo" aria-label="StrideLend home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Stride<span>Lend</span></span>
+      </a>
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="index.html" class="nav__link">Home</a></li>
+        <li><a href="calculator.html" class="nav__link">EMI Calculator</a></li>
+        <li><a href="tips.html" class="nav__link">Finance Tips</a></li>
+        <li><a href="apply.html" class="nav__link active">Apply</a></li>
+      </ul>
+      <a href="calculator.html" class="btn btn--primary nav__cta">EMI Calculator</a>
+      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero page-hero--compact">
+      <div class="container">
+        <p class="brand-lockup brand-lockup--dark">StrideLend</p>
+        <h1>Apply for funding</h1>
+        <p class="page-hero__lead">Share your business need and preferred loan shape. We respond with next steps—no pressure pitch.</p>
+      </div>
+    </section>
+
+    <section class="section apply-section">
+      <div class="container apply-layout">
+        <form class="apply-form" id="applyForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" name="fullName" required autocomplete="name" placeholder="Your full name" />
+            </div>
+            <div class="form-group">
+              <label for="businessName">Business name</label>
+              <input type="text" id="businessName" name="businessName" required placeholder="Your business name" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@business.com" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="loanPurpose">Loan purpose</label>
+              <select id="loanPurpose" name="loanPurpose" required>
+                <option value="">Select purpose</option>
+                <option value="working-capital">Working capital</option>
+                <option value="equipment">Equipment upgrade</option>
+                <option value="expansion">Expansion</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="requestedAmount">Requested amount (₹)</label>
+              <input type="number" id="requestedAmount" name="requestedAmount" min="50000" max="5000000" step="10000" required placeholder="500000" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="tenurePref">Preferred tenure (months)</label>
+            <input type="number" id="tenurePref" name="tenurePref" min="6" max="84" value="36" required />
+          </div>
+
+          <div class="form-group">
+            <label for="notes">What will this funding unlock?</label>
+            <textarea id="notes" name="notes" rows="4" placeholder="e.g. Restock festive inventory and cover 45-day supplier cycle"></textarea>
+          </div>
+
+          <p class="form-error" id="formError" hidden role="alert"></p>
+          <button type="submit" class="btn btn--primary btn--lg">Submit application</button>
+          <p class="form-note">Submitting does not lock a rate. We use this to prepare a clear follow-up conversation.</p>
+          <div class="apply-success" id="applySuccess" hidden>
+            <h3>Application received</h3>
+            <p>Thanks—your details are saved for this session. A StrideLend advisor will follow up on the contact you shared.</p>
+          </div>
+        </form>
+
+        <aside class="apply-aside">
+          <h2>Before you submit</h2>
+          <ul>
+            <li>Run your quiet-month EMI check in the calculator.</li>
+            <li>Keep business bank statements ready for review.</li>
+            <li>Note exact use of funds—inventory, equipment, or expansion.</li>
+          </ul>
+          <a href="calculator.html" class="text-link">Open EMI Calculator →</a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="index.html" class="nav__logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">Stride<span>Lend</span></span>
+      </a>
+      <p class="footer__note">Small business loans with clear EMI planning. Estimates are illustrative—not a credit offer.</p>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="calculator.html">EMI Calculator</a>
+        <a href="tips.html">Finance Tips</a>
+        <a href="apply.html">Apply</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
