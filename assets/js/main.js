@@ -173,13 +173,42 @@
     if (tenure && tenureField) tenureField.value = tenure;
     if (purpose && purposeField) purposeField.value = purpose;
 
+    const success = document.getElementById("applySuccess");
+    const formError = document.getElementById("formError");
+
+    const showError = (message) => {
+      if (!formError) return;
+      formError.textContent = message;
+      formError.hidden = false;
+    };
+
     form.addEventListener("submit", (event) => {
       event.preventDefault();
-      const success = document.getElementById("applySuccess");
+      if (formError) formError.hidden = true;
+
+      const fullName = document.getElementById("fullName")?.value.trim();
+      const businessName = document.getElementById("businessName")?.value.trim();
+      const email = document.getElementById("email")?.value.trim();
+      const phone = document.getElementById("phone")?.value.trim();
+      const purposeValue = purposeField?.value;
+      const requested = amountField?.value;
+      const tenureValue = tenureField?.value;
+
+      if (!fullName || !businessName || !email || !phone || !purposeValue || !requested || !tenureValue) {
+        showError("Please complete all required fields before submitting.");
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError("Enter a valid email address.");
+        return;
+      }
+
       if (success) {
         success.hidden = false;
         success.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
+
       form.reset();
       if (amount && amountField) amountField.value = amount;
       if (tenure && tenureField) tenureField.value = tenure;

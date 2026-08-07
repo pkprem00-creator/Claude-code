@@ -42,26 +42,26 @@
 
     <section class="section apply-section">
       <div class="container apply-layout">
-        <form class="apply-form" id="applyForm">
+        <form class="apply-form" id="applyForm" novalidate>
           <div class="form-row">
             <div class="form-group">
               <label for="fullName">Full name</label>
-              <input type="text" id="fullName" name="fullName" required autocomplete="name" placeholder="Priya Sharma" />
+              <input type="text" id="fullName" name="fullName" required autocomplete="name" placeholder="Your full name" />
             </div>
             <div class="form-group">
               <label for="businessName">Business name</label>
-              <input type="text" id="businessName" name="businessName" required placeholder="Northside Bakery" />
+              <input type="text" id="businessName" name="businessName" required placeholder="Your business name" />
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
               <label for="email">Email</label>
-              <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@business.com" />
+              <input type="email" id="email" name="email" required autocomplete="email" inputmode="email" placeholder="you@business.com" />
             </div>
             <div class="form-group">
               <label for="phone">Phone</label>
-              <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+91 98765 43210" />
+              <input type="tel" id="phone" name="phone" required autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" />
             </div>
           </div>
 
@@ -92,8 +92,13 @@
             <textarea id="notes" name="notes" rows="4" placeholder="e.g. Restock festive inventory and cover 45-day supplier cycle"></textarea>
           </div>
 
+          <p class="form-error" id="formError" hidden role="alert"></p>
           <button type="submit" class="btn btn--primary btn--lg">Submit application</button>
           <p class="form-note">Submitting does not lock a rate. We use this to prepare a clear follow-up conversation.</p>
+          <div class="apply-success" id="applySuccess" hidden>
+            <h3>Application received</h3>
+            <p>Thanks—your details are saved for this session. A StrideLend advisor will follow up on the contact you shared.</p>
+          </div>
         </form>
 
         <aside class="apply-aside">
@@ -104,10 +109,6 @@
             <li>Note exact use of funds—inventory, equipment, or expansion.</li>
           </ul>
           <a href="calculator.html" class="text-link">Open EMI Calculator →</a>
-          <div class="apply-success" id="applySuccess" hidden>
-            <h3>Application received</h3>
-            <p>Thanks—your details are saved for this session. A StrideLend advisor will follow up on the contact you shared.</p>
-          </div>
         </aside>
       </div>
     </section>
