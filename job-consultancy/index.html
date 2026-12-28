@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Throughline Careers</title>
+<title>Globe Access</title>
 <meta name="claude:search" content="Website for a job consultancy, drawn like a metro map. Visitors pick their starting point and weekly hours to get a week-by-week job search agenda, see services for job seekers and employers, and prepare a request for a first call. White page with thick red, blue, amber and green route lines. Also: career coaching landing page, recruitment agency site.">
 <meta name="description" content="Job consultancy with a clear agenda: six stops from where you are now to a signed offer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -87,7 +87,7 @@ footer.band{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space
 </head>
 <body>
 <header>
-  <a class="logo" href="#top"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M0 12h34" fill="none" stroke="#e6261f" stroke-width="6"/><circle cx="17" cy="12" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/></svg>Throughline Careers</a>
+  <a class="logo" href="#top"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M0 12h34" fill="none" stroke="#e6261f" stroke-width="6"/><circle cx="17" cy="12" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/></svg>Globe Access</a>
   <nav aria-label="Main"><a href="#plan">Your agenda</a><a href="#call">First call</a><a href="#services">Services</a><a href="#employers">Employers</a><a href="#book">Book</a></nav>
 </header>
 
@@ -161,7 +161,7 @@ footer.band{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space
     <div>
       <h2>Book your first call</h2>
       <p class="intro">Fill in the form and we prepare the message for you to send, with your agenda attached to it.</p>
-      <dl><dt>Email</dt><dd>hello@example.com</dd><dt>Phone</dt><dd>555 0142</dd><dt>Hours</dt><dd>Monday to Friday, 9:00 to 18:00</dd></dl>
+      <dl><dt>Phone</dt><dd><a href="tel:9354056621">9354056621</a></dd><dt>Hours</dt><dd>9 am to 7 pm</dd></dl>
     </div>
     <form id="form">
       <label class="f">Your name<input id="who" autocomplete="name" required></label>
@@ -171,16 +171,16 @@ footer.band{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space
       <label class="f wide">What should we know first?<textarea id="msg" rows="3"></textarea></label>
       <div class="wide"><button class="btn main">Prepare my request</button></div>
       <div class="wide" id="out" tabindex="-1" hidden>
-        <strong>Your request is ready, but not sent yet.</strong> Open it in your email app, or copy it and send it to hello@example.com.
+        <strong>Your request is ready, but not sent yet.</strong> Open it as a text message on your phone, or copy it and send it to 9354056621.
         <pre id="txt"></pre>
-        <div class="row"><a class="btn main" id="send">Open in email</a><button class="btn" type="button" id="copy2">Copy message</button></div>
+        <div class="row"><a class="btn main" id="send">Open as text message</a><button class="btn" type="button" id="copy2">Copy message</button></div>
       </div>
     </form>
   </div>
 </section>
 </main>
 <div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<footer class="band"><strong>Throughline Careers</strong><span>Sample company name and contact details</span><a href="#top">Back to top</a></footer>
+<footer class="band"><strong>Globe Access</strong><span>Phone <a href="tel:9354056621">9354056621</a>, 9 am to 7 pm</span><a href="#top">Back to top</a></footer>
 
 <script>
 {
@@ -262,7 +262,7 @@ $('form').addEventListener('submit',e=>{e.preventDefault();
  const seeker=$('iam').selectedIndex==0,note=$('msg').value.trim();
  const t=`Name: ${$('who').value}\nEmail: ${$('mail').value}\nI am: ${$('iam').value}\nBest time to call: ${$('when').value}`+(note?`\n\n${note}`:'')+(seeker?`\n\nMy agenda\n${agenda}`:'');
  $('txt').textContent=t;
- $('send').href='mailto:hello@example.com?subject='+encodeURIComponent(seeker?'First call request':'Hiring brief')+'&body='+encodeURIComponent(t.replace(/\n/g,'\r\n'));
+ $('send').href='sms:9354056621?&body='+encodeURIComponent((seeker?'First call request':'Hiring brief')+'\n'+t);
  $('out').hidden=false;$('out').focus()});
 draw();
 }
