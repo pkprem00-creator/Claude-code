@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Globe Access</title>
+<meta name="claude:search" content="Playful website for a job consultancy. Visitors swipe through job situations like a dating app to find a career direction, build a week-by-week job search plan they can tick off, and prepare a text message to book a first call. Bright pink, lime, blue and orange with hand-drawn characters. Also: career quiz, recruitment agency landing page.">
+<meta name="description" content="Job consultancy with a clear plan: find your direction, build a weekly agenda and book a first call.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo fat" href="#top">Globe Access</a>
+  <nav aria-label="Main"><a href="#vibe">Vibe check</a><a href="#plan">My plan</a><a href="#services">Services</a><a href="#employers">Hiring</a><a class="call" href="tel:9354056621">Call us</a></nav>
+</header>
+<nav id="dock" aria-label="Quick links"><a href="#vibe">Vibe</a><a href="#plan">Plan</a><a href="#services">Services</a><a href="#book">Book</a></nav>
+
+<main id="top">
+<section class="band pink hero">
+  <div class="in">
+    <h1>Your job hunt, but with an actual plan</h1>
+    <div><p class="lead">Globe Access is a job consultancy. Find what suits you, get a weekly agenda, and work through it with us until the offer.</p>
+    <div class="row"><a class="btn go" href="#vibe">Start swiping</a><a class="btn" href="#plan">Build my plan</a></div></div>
+  </div>
+  <div class="crowd">
+    <img src="img/stand1.svg" alt="Person in lime trousers with arms crossed, smiling" width="1090" height="2926">
+    <img class="x" src="img/stand2.svg" alt="Person with orange curls and sunglasses, walking" width="1350" height="3030">
+    <img class="w" src="img/wheel.svg" alt="Person in a wheelchair, laughing and waving" width="1798" height="2456">
+    <img src="img/stand3.svg" alt="Person in a blue hijab, pointing up" width="1300" height="2632">
+    <img class="x" src="img/stand4.svg" alt="Person in a pink blazer with a hand on their hip" width="1000" height="2900">
+  </div>
+</section>
+
+<section class="band lime" id="vibe">
+  <div class="vibe">
+    <div>
+      <h2>Swipe right on your workday</h2>
+      <p class="lead">Forget job titles for a minute. Say yes or no to eight real work moments and we will suggest a direction to explore.</p>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="note" id="count" aria-live="polite"></p>
+    </div>
+    <div>
+      <div class="deck" id="deck"></div>
+      <div class="acts" id="acts"><button class="btn" id="no" type="button">Nope</button><button class="undo" id="undo" type="button">Undo</button><button class="btn go" id="yes" type="button">Yes please</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plan">
+  <h2>Pick your main character</h2>
+  <p class="lead">Then choose your weekly hours. Your plan has six steps, and each one ends with something finished.</p>
+  <fieldset class="who" id="starts" aria-label="Where are you starting?"></fieldset>
+  <fieldset class="hrs" id="hours"><legend>Hours a week</legend></fieldset>
+  <div class="sumrow"><p class="sum fat" id="sum" aria-live="polite"></p><b id="left"></b></div>
+  <div class="track" aria-hidden="true"><i id="fill"></i><img id="runner" src="img/stand2.svg" alt=""></div>
+  <ol class="steps" id="steps"></ol>
+  <p class="note">Weeks are an estimate of your own prep time. How fast employers reply is outside anyone’s control, so we review the dates with you every two weeks. Ticks are saved on this device only.</p>
+  <div class="row"><a class="btn go" href="#book">Book with this plan</a><button class="btn" id="copy" type="button">Copy plan</button></div>
+</section>
+
+<section class="band blue" id="call">
+  <div class="callin">
+    <div>
+      <h2>30 minutes. No awkward small talk.</h2>
+      <p class="lead">This is the whole agenda for your first call. You get the notes afterwards.</p>
+      <div class="row"><a class="btn" href="#book">Book my call</a></div>
+      <img class="me" src="img/phone.svg" alt="Person smiling at their phone" width="773" height="1185" loading="lazy">
+    </div>
+    <div class="ph">
+      <div class="bar"><span><img src="img/laptop.svg" alt=""></span>Your first call</div>
+      <ol>
+        <li><b>Where you are <span>5 min</span></b>Your situation right now, and any deadline.</li>
+        <li><b>Where you want to go <span>10 min</span></b>Roles, pay, location and your hard no’s. If a target looks out of reach today, we say so.</li>
+        <li><b>What is missing <span>10 min</span></b>We hold your CV next to one real job advert and mark the gaps.</li>
+        <li><b>What happens next <span>5 min</span></b>One task. One date. Done.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <h2>Take the full plan or just the bit you need</h2>
+  <ul class="svc" id="svc"></ul>
+</section>
+
+<section class="band orange" id="employers">
+  <div class="hirein">
+    <div><h2>Hiring? We do that side too</h2><p class="lead">Four steps, with one named consultant from the brief to the first month.</p><div class="row" style="margin-bottom:36px"><a class="btn" id="emp" href="#book">Send us a brief</a></div></div>
+    <div class="duo"><img src="img/arms.svg" alt="Person in a blue T-shirt with arms crossed" width="799" height="1193" loading="lazy"><img src="img/point.svg" alt="Person with pink hair buns pointing up" width="872" height="1185" loading="lazy"></div>
+  </div>
+  <ol class="hire box">
+    <li><p class="fat">Brief</p><p>We agree the outcomes, the pay range and the three skills that matter.</p></li>
+    <li><p class="fat">Search</p><p>We approach people directly and through our candidates, with weekly updates.</p></li>
+    <li><p class="fat">Shortlist</p><p>You meet a few people, each with written evidence against your three skills.</p></li>
+    <li><p class="fat">Settle in</p><p>We help with the offer, then check in with both sides in month one.</p></li>
+  </ol>
+</section>
+
+<section class="band faq">
+  <div><h2>Fair questions</h2><img src="img/shrug.svg" alt="Person shrugging with both hands up" width="1165" height="1122" loading="lazy"></div>
+  <div>
+    <details open><summary>Can you guarantee me a job?</summary><p>No, and be careful with anyone who says they can. The employer decides. We make sure you apply for the right roles and turn up prepared.</p></details>
+    <details><summary>What does it cost?</summary><p>It depends on which steps you need. After the first call you get a written quote, and no work starts until you accept it.</p></details>
+    <details><summary>I have a CV already. Do I start from zero?</summary><p>No. We check what you have and you join at the first step where something is missing.</p></details>
+    <details><summary>Will my boss find out?</summary><p>We do not contact any employer or share your details without your agreement for that specific role.</p></details>
+  </div>
+</section>
+
+<section class="band pink" id="book">
+  <div class="bookin">
+    <div>
+      <h2>Let’s talk</h2>
+      <a class="tel fat" href="tel:9354056621">9354056621</a>
+      <p class="lead">Open 9 am to 7 pm. Call, or fill in the form and we write the text message for you.</p>
+      <img class="me" src="img/bolt.svg" alt="Person with blue hair, sunglasses and a lightning bolt T-shirt" width="744" height="1136" loading="lazy">
+    </div>
+    <form class="box" id="form">
+      <label>Your name<input id="who" autocomplete="name" required></label>
+      <label>Your email<input id="mail" type="email" autocomplete="email" required></label>
+      <label>I am<select id="iam"><option>Looking for a job</option><option>Hiring for my company</option></select></label>
+      <label>Best time to call<select id="when"><option>Morning</option><option>Afternoon</option><option>Early evening</option></select></label>
+      <label class="wide">What should we know first?<textarea id="msg" rows="3"></textarea></label>
+      <div class="wide"><button class="btn go">Write my message</button></div>
+      <div class="wide" id="out" tabindex="-1" hidden>
+        <strong>Your message is ready, but not sent yet.</strong> Open it as a text on your phone, or copy it and send it to 9354056621.
+        <pre id="txt"></pre>
+        <div class="row"><a class="btn go" id="send">Open as text</a><button class="btn" type="button" id="copy2">Copy message</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="band"><p class="fat">Globe Access</p><div><span>Call <a href="tel:9354056621">9354056621</a>, 9 am to 7 pm</span><span>Characters: Open Peeps by Pablo Stanley</span><a href="#top">Back to top</a></div></footer>
+<script src="app.js"></script>
+</body>
+</html>
