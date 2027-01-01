@@ -3,271 +3,137 @@
 <head>
 <meta charset="utf-8">
 <title>Globe Access</title>
-<meta name="claude:search" content="Website for a job consultancy, drawn like a metro map. Visitors pick their starting point and weekly hours to get a week-by-week job search agenda, see services for job seekers and employers, and prepare a request for a first call. White page with thick red, blue, amber and green route lines. Also: career coaching landing page, recruitment agency site.">
-<meta name="description" content="Job consultancy with a clear agenda: six stops from where you are now to a signed offer.">
+<meta name="claude:search" content="Playful website for a job consultancy. Visitors swipe through job situations like a dating app to find a career direction, build a week-by-week job search plan they can tick off, and prepare a text message to book a first call. Bright pink, lime, blue and orange with hand-drawn characters. Also: career quiz, recruitment agency landing page.">
+<meta name="description" content="Job consultancy with a clear plan: find your direction, build a weekly agenda and book a first call.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111,#f4f5f7);--soft:light-dark(#555b66,#aab1bd);--rule:light-dark(#d9dce2,#333a45);
---red:#e6261f;--blue:#0a5cff;--amber:#ffb400;--green:#00a05a;--c:var(--blue)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*,::before,::after{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:76px;scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul,ol,dl,dd,fieldset{margin:0;padding:0}ul,ol{list-style:none}
-h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
-h1{font-size:clamp(38px,5vw,52px)}h2{font-size:clamp(32px,4vw,44px)}h3{font-size:20px;line-height:1.25}
-p{max-width:62ch}a{color:inherit}
-:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.band{padding:clamp(48px,7vw,92px) max(16px,5vw,calc((100vw - 1240px)/2))}
-.blue{background:#0a5cff;color:#fff}.amber{background:var(--amber);color:#111}.black{background:#111;color:#fff}
-.blue :focus-visible,.black :focus-visible{outline-color:var(--amber)}
-.intro{margin-top:14px;font-size:18px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:2px solid currentColor;border-radius:99px;background:none;color:inherit;font:600 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.btn.main{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.btn:hover{text-decoration:underline;text-underline-offset:4px}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:4px 24px;padding:8px max(16px,5vw,calc((100vw - 1240px)/2))}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;white-space:nowrap}
-nav{display:flex;gap:4px 22px}nav a{flex:none;display:flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}nav a:hover{text-decoration:underline}
-
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:center;padding-block:clamp(28px,4vw,56px)}
-.hero svg{display:block;width:100%;max-height:78vh}
-.hero text{fill:var(--ink);font-family:Figtree,system-ui,sans-serif}
-.hero .n{font-size:25px;font-weight:800}.hero .o{font-size:22px;fill:var(--soft)}.hero .s{font-size:22px;font-weight:600}
-.ln{fill:none;stroke-width:13;stroke-linejoin:round;transition:opacity .2s}.ln.off{opacity:.22}
-.hero svg a:hover .s,.hero svg a[aria-current] .s{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
-.stn{fill:var(--bg);stroke:var(--ink);stroke-width:5}
-
-.plan{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(28px,5vw,72px);margin-top:36px;align-items:start}
-fieldset{border:0}legend{font-weight:800;margin-bottom:10px;padding:0}fieldset+fieldset{margin-top:26px}
-.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 14px;border:2px solid var(--rule);border-radius:12px;cursor:pointer;margin-top:8px}
-.opt:has(:checked){border-color:var(--ink);font-weight:600}.opt:has(:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
-.opt input{appearance:none;width:22px;height:22px;flex:none;margin:0;border:5px solid var(--k,var(--ink));border-radius:50%;outline:0}.opt input:checked{background:var(--k,var(--ink))}
-.sum{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.15}
-#stops{position:relative;margin-top:22px}
-#stops li:not(:last-child)::after{content:"";position:absolute;left:8px;top:27px;bottom:-3px;width:8px;background:var(--c)}
-#stops li{position:relative;padding:0 0 22px 44px}
-#stops li::before{content:"";position:absolute;left:0;top:3px;width:24px;height:24px;border:5px solid var(--ink);border-radius:50%;background:var(--bg)}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-weight:600}
-.top b{font-size:20px;font-weight:800}
-.bar{height:10px;border-radius:5px;background:var(--rule);margin:8px 0;overflow:hidden}.bar i{display:block;height:100%;border-radius:5px;background:var(--c)}
-.note{color:var(--soft);font-size:15px}
-
-.call{display:grid;grid-template-columns:5fr 10fr 10fr 5fr;gap:4px;margin-top:40px}
-.call li{border-top:18px solid #fff;padding:16px 16px 0 0}.call b{display:block;font-size:clamp(28px,3.4vw,42px);font-weight:800;line-height:1.1}.call h3{margin:4px 0 8px}
-
-.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,72px);margin-top:32px}
-.svc li{border-top:2px solid var(--ink);padding:20px 0 30px}.svc p{margin-top:6px}.svc .get{font-weight:600}
-.hire{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px;position:relative}
-.hire::before{content:"";position:absolute;left:0;right:0;top:9px;height:10px;background:#111}
-.hire li{position:relative;padding-top:46px}.hire li::before{content:"";position:absolute;top:0;left:0;width:28px;height:28px;border-radius:50%;border:6px solid #111;background:#fff}
-.hire p{margin-top:6px}.amber .btn{background:#111;border-color:#111;color:#fff}
-
-details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px solid var(--ink)}
-summary{cursor:pointer;font-weight:800;font-size:19px;padding:16px 0}details p{padding-bottom:20px}
-.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:32px clamp(28px,5vw,72px)}
-
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-label.f{display:grid;gap:6px;font-weight:600}.wide{grid-column:1/-1}
-.f input,.f select,.f textarea{width:100%;min-height:48px;padding:10px 14px;border:2px solid #777;border-radius:10px;background:#fff;color:#111;color-scheme:light;font:16px Figtree,system-ui,sans-serif}
-.black .btn.main{background:var(--amber);border-color:var(--amber);color:#111}
-#out{border:2px solid var(--amber);border-radius:12px;padding:20px}#out pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 Figtree,system-ui,sans-serif;margin:12px 0}
-.black dl{margin-top:28px}.black dt{color:#b9bec8}.black dd{font-weight:600;font-size:19px;margin-bottom:12px;overflow-wrap:anywhere}
-footer.band{padding-block:28px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;font-size:15px}
-.lines{display:grid;height:32px}.lines i:nth-child(1){background:var(--red)}.lines i:nth-child(2){background:var(--blue)}.lines i:nth-child(3){background:var(--amber)}.lines i:nth-child(4){background:var(--green)}
-@media(max-width:860px){.hero,.plan,.two{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:560px;max-height:none}.hire{grid-template-columns:minmax(0,1fr);gap:0}.hire::before{display:none}.hire li:not(:last-child)::after{content:"";position:absolute;left:9px;top:28px;bottom:0;width:10px;background:#111}.hire li{padding:0 0 28px 46px}}
-@media(max-width:700px){header{display:block;padding-bottom:0}nav{overflow-x:auto}html{scroll-padding-top:96px}
-.call{grid-template-columns:minmax(0,1fr);gap:0}.call li{border-top:0;border-left:14px solid #fff;padding:0 0 26px 18px}.call li+li{border-top:4px solid #0a5cff}.svc,form{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Onest:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
-  <a class="logo" href="#top"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><path d="M0 12h34" fill="none" stroke="#e6261f" stroke-width="6"/><circle cx="17" cy="12" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/></svg>Globe Access</a>
-  <nav aria-label="Main"><a href="#plan">Your agenda</a><a href="#call">First call</a><a href="#services">Services</a><a href="#employers">Employers</a><a href="#book">Book</a></nav>
+  <a class="logo fat" href="#top">Globe Access</a>
+  <nav aria-label="Main"><a href="#vibe">Vibe check</a><a href="#plan">My plan</a><a href="#services">Services</a><a href="#employers">Hiring</a><a class="call" href="tel:9354056621">Call us</a></nav>
 </header>
+<nav id="dock" aria-label="Quick links"><a href="#vibe">Vibe</a><a href="#plan">Plan</a><a href="#services">Services</a><a href="#book">Book</a></nav>
 
 <main id="top">
-<section class="band hero">
-  <div>
-    <h1>Know every stop between you and the job</h1>
-    <p class="intro">We are a job consultancy that works to an agenda you can see. Wherever you start, you follow the same six stops, and you leave each one with something finished in your hands.</p>
-    <div class="row"><a class="btn main" href="#plan">Plan my route</a><a class="btn" href="#book">Book a first call</a></div>
+<section class="band pink hero">
+  <div class="in">
+    <h1>Your job hunt, but with an actual plan</h1>
+    <div><p class="lead">Globe Access is a job consultancy. Find what suits you, get a weekly agenda, and work through it with us until the offer.</p>
+    <div class="row"><a class="btn go" href="#vibe">Start swiping</a><a class="btn" href="#plan">Build my plan</a></div></div>
   </div>
-  <svg id="map" viewBox="0 0 560 690" role="group" aria-label="Route map: four starting points join one line with six stops, from Direction to Offer"></svg>
+  <div class="crowd">
+    <img src="img/stand1.svg" alt="Person in lime trousers with arms crossed, smiling" width="1090" height="2926">
+    <img class="x" src="img/stand2.svg" alt="Person with orange curls and sunglasses, walking" width="1350" height="3030">
+    <img class="w" src="img/wheel.svg" alt="Person in a wheelchair, laughing and waving" width="1798" height="2456">
+    <img src="img/stand3.svg" alt="Person in a blue hijab, pointing up" width="1300" height="2632">
+    <img class="x" src="img/stand4.svg" alt="Person in a pink blazer with a hand on their hip" width="1000" height="2900">
+  </div>
 </section>
 
-<section class="band" id="plan" style="border-top:1px solid var(--rule)">
-  <h2>Build your agenda</h2>
-  <p class="intro">Choose where you start and how much time you have. The weeks and tasks change to fit.</p>
-  <div class="plan">
+<section class="band lime" id="vibe">
+  <div class="vibe">
     <div>
-      <fieldset id="starts"><legend>Where are you starting?</legend></fieldset>
-      <fieldset id="hours"><legend>Time you can give each week</legend></fieldset>
+      <h2>Swipe right on your workday</h2>
+      <p class="lead">Forget job titles for a minute. Say yes or no to eight real work moments and we will suggest a direction to explore.</p>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="note" id="count" aria-live="polite"></p>
     </div>
     <div>
-      <p class="sum" id="sum" aria-live="polite"></p>
-      <ol id="stops"></ol>
-      <p class="note">These weeks are a planning estimate of your own preparation time. How fast employers reply is outside anyone's control, so we review the dates with you every two weeks.</p>
-      <div class="row"><a class="btn main" href="#book">Book with this agenda</a><button class="btn" id="copy" type="button">Copy agenda</button></div>
+      <div class="deck" id="deck"></div>
+      <div class="acts" id="acts"><button class="btn" id="no" type="button">Nope</button><button class="undo" id="undo" type="button">Undo</button><button class="btn go" id="yes" type="button">Yes please</button></div>
     </div>
   </div>
+</section>
+
+<section class="band" id="plan">
+  <h2>Pick your main character</h2>
+  <p class="lead">Then choose your weekly hours. Your plan has six steps, and each one ends with something finished.</p>
+  <fieldset class="who" id="starts" aria-label="Where are you starting?"></fieldset>
+  <fieldset class="hrs" id="hours"><legend>Hours a week</legend></fieldset>
+  <div class="sumrow"><p class="sum fat" id="sum" aria-live="polite"></p><b id="left"></b></div>
+  <div class="track" aria-hidden="true"><i id="fill"></i><img id="runner" src="img/stand2.svg" alt=""></div>
+  <ol class="steps" id="steps"></ol>
+  <p class="note">Weeks are an estimate of your own prep time. How fast employers reply is outside anyone’s control, so we review the dates with you every two weeks. Ticks are saved on this device only.</p>
+  <div class="row"><a class="btn go" href="#book">Book with this plan</a><button class="btn" id="copy" type="button">Copy plan</button></div>
 </section>
 
 <section class="band blue" id="call">
-  <h2>Your first call: 30 minutes, four items</h2>
-  <p class="intro">You see the agenda before you join, and you get the notes afterwards.</p>
-  <ol class="call">
-    <li><b>5 min</b><h3>Where you are</h3><p>Your current situation and deadline.</p></li>
-    <li><b>10 min</b><h3>Where you want to go</h3><p>Roles, pay, location and the things you will not accept. We say plainly if a target looks out of reach today.</p></li>
-    <li><b>10 min</b><h3>The gaps on the way</h3><p>We compare your CV with one real job advert and mark what is missing, weak or hidden.</p></li>
-    <li><b>5 min</b><h3>Next stop</h3><p>One task, one date.</p></li>
-  </ol>
-</section>
-
-<section class="band" id="services">
-  <h2>Take the whole route or board at one stop</h2>
-  <ul class="svc" id="svc"></ul>
-</section>
-
-<section class="band amber" id="employers">
-  <h2>Hiring? You get an agenda too</h2>
-  <p class="intro">Four steps, with one named consultant from the brief to the first month.</p>
-  <ol class="hire">
-    <li><h3>Brief</h3><p>We agree the outcomes of the role, the pay range and the three skills that really matter.</p></li>
-    <li><h3>Search</h3><p>We approach people directly and through our candidates, and report progress weekly.</p></li>
-    <li><h3>Shortlist</h3><p>You meet a short list, each with written evidence against your three skills.</p></li>
-    <li><h3>Settle in</h3><p>We help with the offer, then check in with both sides during the first month.</p></li>
-  </ol>
-  <div class="row"><a class="btn" id="emp" href="#book">Send us a brief</a></div>
-</section>
-
-<section class="band two">
-  <h2>Before you board</h2>
-  <div>
-    <details open><summary>Can you guarantee me a job?</summary><p>No, and be careful with anyone who says they can. The employer decides. We make sure you apply for the right roles, with strong evidence, and arrive well prepared.</p></details>
-    <details><summary>What does it cost?</summary><p>It depends on which stops you need. After the first call you receive a written quote, and no work starts until you accept it.</p></details>
-    <details><summary>I already have a CV. Do I start from the beginning?</summary><p>No. We check what you already have and you join at the first stop where something is missing.</p></details>
-    <details><summary>Will my current employer find out?</summary><p>We do not contact any employer or share your details without your agreement for that specific role.</p></details>
+  <div class="callin">
+    <div>
+      <h2>30 minutes. No awkward small talk.</h2>
+      <p class="lead">This is the whole agenda for your first call. You get the notes afterwards.</p>
+      <div class="row"><a class="btn" href="#book">Book my call</a></div>
+      <img class="me" src="img/phone.svg" alt="Person smiling at their phone" width="773" height="1185" loading="lazy">
+    </div>
+    <div class="ph">
+      <div class="bar"><span><img src="img/laptop.svg" alt=""></span>Your first call</div>
+      <ol>
+        <li><b>Where you are <span>5 min</span></b>Your situation right now, and any deadline.</li>
+        <li><b>Where you want to go <span>10 min</span></b>Roles, pay, location and your hard no’s. If a target looks out of reach today, we say so.</li>
+        <li><b>What is missing <span>10 min</span></b>We hold your CV next to one real job advert and mark the gaps.</li>
+        <li><b>What happens next <span>5 min</span></b>One task. One date. Done.</li>
+      </ol>
+    </div>
   </div>
 </section>
 
-<section class="band black" id="book">
-  <div class="two">
+<section class="band" id="services">
+  <h2>Take the full plan or just the bit you need</h2>
+  <ul class="svc" id="svc"></ul>
+</section>
+
+<section class="band orange" id="employers">
+  <div class="hirein">
+    <div><h2>Hiring? We do that side too</h2><p class="lead">Four steps, with one named consultant from the brief to the first month.</p><div class="row" style="margin-bottom:36px"><a class="btn" id="emp" href="#book">Send us a brief</a></div></div>
+    <div class="duo"><img src="img/arms.svg" alt="Person in a blue T-shirt with arms crossed" width="799" height="1193" loading="lazy"><img src="img/point.svg" alt="Person with pink hair buns pointing up" width="872" height="1185" loading="lazy"></div>
+  </div>
+  <ol class="hire box">
+    <li><p class="fat">Brief</p><p>We agree the outcomes, the pay range and the three skills that matter.</p></li>
+    <li><p class="fat">Search</p><p>We approach people directly and through our candidates, with weekly updates.</p></li>
+    <li><p class="fat">Shortlist</p><p>You meet a few people, each with written evidence against your three skills.</p></li>
+    <li><p class="fat">Settle in</p><p>We help with the offer, then check in with both sides in month one.</p></li>
+  </ol>
+</section>
+
+<section class="band faq">
+  <div><h2>Fair questions</h2><img src="img/shrug.svg" alt="Person shrugging with both hands up" width="1165" height="1122" loading="lazy"></div>
+  <div>
+    <details open><summary>Can you guarantee me a job?</summary><p>No, and be careful with anyone who says they can. The employer decides. We make sure you apply for the right roles and turn up prepared.</p></details>
+    <details><summary>What does it cost?</summary><p>It depends on which steps you need. After the first call you get a written quote, and no work starts until you accept it.</p></details>
+    <details><summary>I have a CV already. Do I start from zero?</summary><p>No. We check what you have and you join at the first step where something is missing.</p></details>
+    <details><summary>Will my boss find out?</summary><p>We do not contact any employer or share your details without your agreement for that specific role.</p></details>
+  </div>
+</section>
+
+<section class="band pink" id="book">
+  <div class="bookin">
     <div>
-      <h2>Book your first call</h2>
-      <p class="intro">Fill in the form and we prepare the message for you to send, with your agenda attached to it.</p>
-      <dl><dt>Phone</dt><dd><a href="tel:9354056621">9354056621</a></dd><dt>Hours</dt><dd>9 am to 7 pm</dd></dl>
+      <h2>Let’s talk</h2>
+      <a class="tel fat" href="tel:9354056621">9354056621</a>
+      <p class="lead">Open 9 am to 7 pm. Call, or fill in the form and we write the text message for you.</p>
+      <img class="me" src="img/bolt.svg" alt="Person with blue hair, sunglasses and a lightning bolt T-shirt" width="744" height="1136" loading="lazy">
     </div>
-    <form id="form">
-      <label class="f">Your name<input id="who" autocomplete="name" required></label>
-      <label class="f">Your email<input id="mail" type="email" autocomplete="email" required></label>
-      <label class="f">I am<select id="iam"><option>Looking for a job</option><option>Hiring for my company</option></select></label>
-      <label class="f">Best time to call<select id="when"><option>Morning</option><option>Afternoon</option><option>Early evening</option></select></label>
-      <label class="f wide">What should we know first?<textarea id="msg" rows="3"></textarea></label>
-      <div class="wide"><button class="btn main">Prepare my request</button></div>
+    <form class="box" id="form">
+      <label>Your name<input id="who" autocomplete="name" required></label>
+      <label>Your email<input id="mail" type="email" autocomplete="email" required></label>
+      <label>I am<select id="iam"><option>Looking for a job</option><option>Hiring for my company</option></select></label>
+      <label>Best time to call<select id="when"><option>Morning</option><option>Afternoon</option><option>Early evening</option></select></label>
+      <label class="wide">What should we know first?<textarea id="msg" rows="3"></textarea></label>
+      <div class="wide"><button class="btn go">Write my message</button></div>
       <div class="wide" id="out" tabindex="-1" hidden>
-        <strong>Your request is ready, but not sent yet.</strong> Open it as a text message on your phone, or copy it and send it to 9354056621.
+        <strong>Your message is ready, but not sent yet.</strong> Open it as a text on your phone, or copy it and send it to 9354056621.
         <pre id="txt"></pre>
-        <div class="row"><a class="btn main" id="send">Open as text message</a><button class="btn" type="button" id="copy2">Copy message</button></div>
+        <div class="row"><a class="btn go" id="send">Open as text</a><button class="btn" type="button" id="copy2">Copy message</button></div>
       </div>
     </form>
   </div>
 </section>
 </main>
-<div class="lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<footer class="band"><strong>Globe Access</strong><span>Phone <a href="tel:9354056621">9354056621</a>, 9 am to 7 pm</span><a href="#top">Back to top</a></footer>
-
-<script>
-{
-const $=i=>document.getElementById(i);
-const STOPS=[['Direction','Target role and pay range'],['Proof','CV and evidence file'],['Visibility','Profile and contact list'],['Applications','Ten well-aimed applications'],['Interviews','Practice rounds, feedback'],['Offer','Negotiated and signed']];
-// h = hours of work per stop; t = the task at each stop
-const ROUTES=[
-{id:'graduate',map:'Graduate',name:'First job after study',c:'var(--red)',h:[8,10,6,14,8,2],t:[
- 'Turn your course and interests into two job titles that really exist in adverts.',
- 'Write up three projects, placements or part-time jobs as results, not duties.',
- 'Set up your profile and list 20 alumni, teachers and past managers to contact.',
- 'Send ten tailored applications, including graduate schemes with early deadlines.',
- 'Practise two mock interviews and one group or online assessment.',
- 'Compare training, pay and contract terms, then reply in writing.']},
-{id:'switching',map:'Switching',name:'Changing field',c:'var(--blue)',h:[12,12,10,14,10,2],t:[
- 'Test the new field with three conversations with people who do the job.',
- 'Translate your experience into the new field’s words and close one skill gap.',
- 'Rewrite your profile for the role you want and meet insiders each week.',
- 'Send ten applications where your old field is an advantage, not a detour.',
- 'Prepare a two-minute answer to “why the change?” and practise it aloud.',
- 'Weigh any short-term pay drop against the next two years of progress.']},
-{id:'returning',map:'Returning',name:'Back after a break',c:'var(--amber)',h:[8,12,8,12,10,2],t:[
- 'Decide hours, travel and flexibility first, then choose roles that fit.',
- 'Explain the break in one confident line and refresh one current skill.',
- 'Restart contact with former colleagues and ask two for references.',
- 'Send ten applications, including returner programmes and part-time roles.',
- 'Rebuild interview rhythm with three short practice rounds.',
- 'Agree flexibility, start date and pay in writing before you accept.']},
-{id:'stepping-up',map:'Stepping up',name:'Moving to a senior role',c:'var(--green)',h:[6,10,10,8,10,4],t:[
- 'Define the scope you want: team size, budget and decisions you will own.',
- 'Build a file of five business results with numbers you can defend.',
- 'Reach recruiters and leaders directly, since senior roles are often not advertised.',
- 'Choose ten organisations and approach each with a specific reason.',
- 'Practise a panel interview and a first-90-days presentation.',
- 'Negotiate the full package: pay, bonus, notice period and title.']}];
-const HOURS=[[4,'About 4 hours','around a full-time job'],[8,'About 8 hours','one full day'],[16,'About 16 hours','two full days']];
-
-$('map').innerHTML=
- ROUTES.map((r,i)=>{const x=50+i*140,e=50+i*16,y=136+i*16;return `<path class="ln" data-i="${i}" style="stroke:${r.c}" d="M${x} 62${i?`V${y-14}L${x-14} ${y}H${e+14}L${e} ${y+14}`:''}V640"/>`}).join('')+
- ROUTES.map((r,i)=>`<a href="#plan" data-i="${i}" aria-label="Plan a route: ${r.name}"><rect x="${i*140-15}" y="0" width="130" height="84" fill="transparent"/><text class="s" x="${50+i*140}" y="30" text-anchor="middle">${r.map}</text><circle class="stn" cx="${50+i*140}" cy="62" r="13"/></a>`).join('')+
- STOPS.map(([n,o],i)=>{const y=236+i*81;return `<rect class="stn" x="34" y="${y-14}" width="80" height="28" rx="14"/><text class="n" x="140" y="${y-1}">${n}</text><text class="o" x="140" y="${y+27}">${o}</text>`}).join('');
-
-$('starts').insertAdjacentHTML('beforeend',ROUTES.map((r,i)=>`<label class="opt" style="--k:${r.c}"><input type="radio" name="start" id="s-${r.id}" value="${i}"${i==1?' checked':''}>${r.name}</label>`).join(''));
-$('hours').insertAdjacentHTML('beforeend',HOURS.map(([h,a,b],i)=>`<label class="opt"><input type="radio" name="hours" id="h-${h}" value="${h}"${i==1?' checked':''}><span>${a}, ${b}</span></label>`).join(''));
-
-const val=n=>+document.querySelector(`input[name=${n}]:checked`).value;
-let agenda='';
-function draw(){
- const i=val('start'),h=val('hours'),r=ROUTES[i],weeks=Math.ceil(r.h.reduce((a,b)=>a+b)/h);let done=0;
- $('plan').style.setProperty('--c',r.c);
- $('sum').textContent=`${r.name}: ready in about ${weeks} weeks`;
- const rows=r.h.map((n,k)=>{const from=done/h;done+=n;const to=done/h,a=Math.floor(from)+1,b=Math.max(a,Math.ceil(to));
-  return{name:STOPS[k][0],task:r.t[k],when:a==b?`Week ${a}`:`Weeks ${a} to ${b}`,l:from/weeks*100,w:(to-from)/weeks*100}});
- $('stops').innerHTML=rows.map(s=>`<li><div class="top"><b>${s.name}</b><span>${s.when}</span></div><div class="bar" aria-hidden="true"><i style="margin-left:${s.l}%;width:${s.w}%"></i></div><p>${s.task}</p></li>`).join('');
- agenda=`${r.name}, about ${h} hours a week\n`+rows.map(s=>`${s.when} - ${s.name}: ${s.task}`).join('\n');
- document.querySelectorAll('.ln').forEach(p=>p.classList.toggle('off',p.dataset.i!=i));
- document.querySelectorAll('#map a').forEach(a=>a.dataset.i==i?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
- $('out').hidden=true;
-}
-$('plan').addEventListener('change',draw);
-$('map').addEventListener('click',e=>{const a=e.target.closest('a');if(a){$('s-'+ROUTES[a.dataset.i].id).checked=true;draw()}});
-
-const SVC=[['Career direction','For when you know what you do not want, but not what you do.','You get: two target roles with pay ranges'],
-['CV and profile','We rebuild both around results an employer can check.','You get: a CV, a profile and a reusable cover letter'],
-['Application support','We choose roles with you and review each application before it goes.','You get: a tracked list and a review every two weeks'],
-['Interview practice','Realistic rounds based on the actual job advert, recorded if you wish.','You get: written feedback and answers to improve'],
-['Offer and negotiation','We read the terms with you and rehearse the conversation.','You get: a clear request and a fallback position'],
-['Career change after redundancy','A faster route that puts notice dates and income first.','You get: a dated plan for your first 30 days']];
-$('svc').innerHTML=SVC.map(([a,b,c])=>`<li><h3>${a}</h3><p>${b}</p><p class="get">${c}</p></li>`).join('');
-
-async function copy(btn,text){const old=btn.dataset.t||=btn.textContent;
- try{await navigator.clipboard.writeText(text);btn.textContent='Copied'}catch{btn.textContent='Copy blocked by browser'}
- setTimeout(()=>btn.textContent=old,2000)}
-$('copy').addEventListener('click',e=>copy(e.currentTarget,agenda));
-$('copy2').addEventListener('click',e=>copy(e.currentTarget,$('txt').textContent));
-$('emp').addEventListener('click',()=>{$('iam').selectedIndex=1;$('out').hidden=true});
-$('form').addEventListener('input',()=>$('out').hidden=true);
-$('form').addEventListener('submit',e=>{e.preventDefault();
- const seeker=$('iam').selectedIndex==0,note=$('msg').value.trim();
- const t=`Name: ${$('who').value}\nEmail: ${$('mail').value}\nI am: ${$('iam').value}\nBest time to call: ${$('when').value}`+(note?`\n\n${note}`:'')+(seeker?`\n\nMy agenda\n${agenda}`:'');
- $('txt').textContent=t;
- $('send').href='sms:9354056621?&body='+encodeURIComponent((seeker?'First call request':'Hiring brief')+'\n'+t);
- $('out').hidden=false;$('out').focus()});
-draw();
-}
-</script>
-<!-- Restores typed form values when a hosted copy of this page is updated; does nothing elsewhere. -->
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<footer class="band"><p class="fat">Globe Access</p><div><span>Call <a href="tel:9354056621">9354056621</a>, 9 am to 7 pm</span><span>Characters: Open Peeps by Pablo Stanley</span><a href="#top">Back to top</a></div></footer>
+<script src="app.js"></script>
 </body>
 </html>
